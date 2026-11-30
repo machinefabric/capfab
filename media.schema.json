@@ -99,6 +99,29 @@
           "items": {
             "type": "string"
           }
+        },
+        "signature": {
+          "type": "object",
+          "description": "Bytes a file of this type holds at a fixed place, judged on its raw bytes whatever their encoding: `hex` at `offset` and, with `stride`, at every `offset + k·stride` whose whole signature the bytes read hold. It is about a file's bytes, which no value is, and passes every value",
+          "additionalProperties": false,
+          "required": ["hex", "offset"],
+          "properties": {
+            "hex": {
+              "type": "string",
+              "description": "The bytes, two hexadecimal digits each",
+              "pattern": "^([0-9a-fA-F]{2})+$"
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Where the first of them stands",
+              "minimum": 0
+            },
+            "stride": {
+              "type": "integer",
+              "description": "How far apart they repeat, no fewer than the bytes; absent, they stand once, at offset",
+              "minimum": 1
+            }
+          }
         }
       }
     },
