@@ -42,6 +42,13 @@
     "metadata": {
       "type": "object",
       "description": "Additional metadata as key-value pairs",
+      "properties": {
+        "main_input": {
+          "type": "string",
+          "enum": ["instruction"],
+          "description": "What the cap's main input is for. 'instruction': it is a prompt that tells the cap what to do, not a text to work on, so a planner never takes the cap as a step by itself; a machine that names the cap uses it as any other. Left out, the main input is what the cap works on. No other value is known."
+        }
+      },
       "additionalProperties": {
         "type": "string"
       }
